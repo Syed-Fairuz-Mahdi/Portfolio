@@ -3,9 +3,10 @@
 export const profile = {
   name: 'Syed Fairuz Mahdi',
   monogram: 'SF',
-  headline: ['Engineering Ideas.', 'Building Digital Solutions.'],
-  intro:
-    "I'm Syed Fairuz Mahdi, a Nuclear Engineering student at MIST with a passion for software development, computational technologies and engineering innovation.",
+  title: 'Nuclear Engineering Student · Software Developer',
+  tagline: 'Exploring the intersection of nuclear technology, computational science and software engineering.',
+  affiliation: 'Military Institute of Science and Technology (MIST), Bangladesh',
+  focus: ['Vue.js', 'Python', 'OpenMC', 'Supabase', 'OpenCV', 'Scientific Computing'],
   github: 'https://github.com/Syed-Fairuz-Mahdi',
   email: '', // e.g. 'name@example.com'
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'

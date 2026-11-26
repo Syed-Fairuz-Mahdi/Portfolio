@@ -19,26 +19,26 @@ const sec = 'mx-auto max-w-6xl px-5 py-20'
   <main>
     <HeroSection />
 
+    <section id="projects" class="border-y border-line bg-panel/40">
+      <div :class="sec">
+        <SectionTitle eyebrow="Projects" title="Selected work: built, simulated, in progress" />
+        <div class="grid gap-8"><ProjectCard v-for="(p, i) in projects" :key="p.title" :project="p" :index="i" /></div>
+      </div>
+    </section>
+
     <section id="about" :class="sec">
       <SectionTitle eyebrow="About" title="Where engineering meets software" />
-      <div class="grid gap-10 md:grid-cols-[1.4fr_1fr]">
+      <div class="grid gap-10 md:grid-cols-[1.3fr_1fr]">
         <div class="space-y-5 text-lg leading-relaxed text-mute"><p v-for="p in about" :key="p">{{ p }}</p></div>
-        <div class="grid gap-4 self-start">
-          <div class="rounded-xl border border-line bg-panel p-5"><h3 class="font-mono text-xs uppercase tracking-widest text-accent">Nuclear engineering</h3><p class="mt-2 text-mute">Reactor simulation, nuclear materials, radiation mapping and inspection.</p></div>
-          <div class="rounded-xl border border-line bg-panel p-5"><h3 class="font-mono text-xs uppercase tracking-widest text-accent">Software</h3><p class="mt-2 text-mute">Frontend development, web applications, Python and image processing.</p></div>
+        <div>
+          <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-accent">Education</h3>
+          <ul class="space-y-4"><li v-for="e in education" :key="e.school" class="rounded-xl border border-line bg-panel p-5"><p class="font-mono text-xs text-accent">{{ e.years }}</p><p class="mt-1 font-semibold">{{ e.school }}</p><p class="text-mute">{{ e.program }}</p></li></ul>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="border-y border-line bg-panel/40">
-      <div :class="sec">
-        <SectionTitle eyebrow="Projects" title="Featured projects" />
-        <div class="grid gap-6 lg:grid-cols-2"><ProjectCard v-for="p in projects" :key="p.title" :project="p" /></div>
-      </div>
-    </section>
-
     <section id="skills" :class="sec">
-      <SectionTitle eyebrow="Skills" title="Tools and technologies" />
+      <SectionTitle eyebrow="Skills" title="Tools I work with" />
       <ul class="mb-8 flex flex-wrap gap-5 text-sm text-mute" aria-label="Legend">
         <li v-for="t in tiers" :key="t.label" class="flex items-center gap-2"><span :class="['h-2 w-2 rounded-full', t.dot]"></span>{{ t.label }}</li>
       </ul>
@@ -56,17 +56,8 @@ const sec = 'mx-auto max-w-6xl px-5 py-20'
 
     <section id="experience" class="border-y border-line bg-panel/40">
       <div :class="sec">
-        <SectionTitle eyebrow="Experience" title="Activities and education" />
-        <div class="grid gap-12 md:grid-cols-2">
-          <div>
-            <h3 class="mb-5 font-mono text-xs uppercase tracking-widest text-accent">Activities</h3>
-            <ul class="space-y-4"><li v-for="a in activities" :key="a.org" class="rounded-xl border border-line bg-panel p-5"><p class="font-semibold">{{ a.org }}</p><p class="text-mute">{{ a.role }}</p></li></ul>
-          </div>
-          <div>
-            <h3 class="mb-5 font-mono text-xs uppercase tracking-widest text-accent">Education</h3>
-            <ul class="space-y-4"><li v-for="e in education" :key="e.school" class="rounded-xl border border-line bg-panel p-5"><p class="font-mono text-xs text-accent">{{ e.years }}</p><p class="mt-1 font-semibold">{{ e.school }}</p><p class="text-mute">{{ e.program }}</p></li></ul>
-          </div>
-        </div>
+        <SectionTitle eyebrow="Experience" title="Clubs and activities" />
+        <ul class="grid gap-4 md:grid-cols-3"><li v-for="a in activities" :key="a.org" class="rounded-xl border border-line bg-panel p-5"><p class="font-semibold">{{ a.org }}</p><p class="text-mute">{{ a.role }}</p></li></ul>
       </div>
     </section>
 

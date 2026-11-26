@@ -4,7 +4,7 @@ import { profile } from '../data/portfolio'
 
 const open = ref(false)
 const links = [
-  ['Home', '#home'], ['About', '#about'], ['Projects', '#projects'],
+  ['Home', '#home'], ['Projects', '#projects'], ['About', '#about'],
   ['Skills', '#skills'], ['Experience', '#experience'], ['Contact', '#contact'],
 ]
 </script>
