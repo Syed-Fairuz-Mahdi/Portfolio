@@ -18,6 +18,7 @@ body { background: var(--color-ink); color: var(--color-paper); font-family: var
     linear-gradient(to right, rgb(151 163 184 / 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(151 163 184 / 0.07) 1px, transparent 1px);
   background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 60% 30%, #000 20%, transparent 75%);
   mask-image: radial-gradient(ellipse at 60% 30%, #000 20%, transparent 75%);
 }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
