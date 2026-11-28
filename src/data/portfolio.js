@@ -3,8 +3,8 @@
 export const profile = {
   name: 'Syed Fairuz Mahdi',
   monogram: 'SF',
-  title: 'Nuclear Engineering Student · Software Developer',
-  tagline: 'Exploring the intersection of nuclear technology, computational science and software engineering.',
+  title: 'Nuclear Engineering Student · Web Developer',
+  tagline: "I'm a Nuclear Engineering student at MIST who builds web applications and explores computational tools for engineering problems.",
   affiliation: 'MIST · Nuclear Engineering · since 2024',
   photo: '/photo.jpg', // put your picture at public/photo.jpg (square or portrait, 800px+)
   focus: ['Vue.js', 'Python', 'OpenMC', 'Supabase', 'OpenCV', 'Scientific Computing'],
@@ -14,17 +14,16 @@ export const profile = {
     'Practising reactor modelling and criticality searches with OpenMC',
   ],
   github: 'https://github.com/Syed-Fairuz-Mahdi',
-  email: '', // e.g. 'name@example.com'
+  email: 'fairuzmahdi44@gmail.com',
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
   cvUrl: '', // e.g. '/cv.pdf' after placing the file in /public
 }
 
 export const about = [
-  "I'm an undergraduate Nuclear Engineering student at the Military Institute of Science and Technology (MIST) in Bangladesh, where I began my studies in 2024.",
-  'My interests sit where engineering meets software. On one side I am drawn to computational nuclear engineering: reactor simulation, nuclear materials and radiation mapping. On the other I enjoy building practical web applications and using Python for image processing and data visualization.',
-  'I am still learning, and I use projects to practise. I want to combine engineering knowledge with software and computational tools to help solve real engineering problems, such as technology-assisted nuclear safety.',
+  "I'm an undergraduate Nuclear Engineering student at the Military Institute of Science and Technology (MIST), Bangladesh. Alongside my academic studies, I enjoy building web applications and exploring how programming can be applied to engineering problems.",
+  'My technical interests include reactor modelling with OpenMC, scientific computing, image processing and data visualization. I also work on software development projects, including a full-stack e-commerce application and an ongoing group project focused on drone-assisted nuclear facility inspection.',
+  "I'm still developing my skills, and I see each project as an opportunity to turn what I learn into practical work. My long-term interest lies in combining nuclear engineering knowledge with computational and software technologies.",
 ]
-export const goal = 'Combine engineering knowledge with software and computational technologies.'
 
 export const projects = [
   {
@@ -102,7 +101,7 @@ export const projects = [
 // tier: 'hands-on' = used in my projects, 'foundational' = solid grounding, 'learning' = currently developing
 export const tiers = [
   { key: 'hands-on', label: 'Used in my projects', note: 'Tools I have built things with' },
-  { key: 'foundational', label: 'Foundations', note: 'Solid grounding, still growing' },
+  { key: 'foundational', label: 'Academic Foundations', note: 'Core concepts from my coursework, developed through practice.' },
   { key: 'learning', label: 'Currently learning', note: 'On my workbench right now' },
 ]
 export const skills = [
@@ -118,14 +117,13 @@ export const skills = [
 
 export const activities = [
   { org: 'MIST Innovation Club', role: 'App & Web Development' },
-  { org: 'IEEE', role: 'Webmaster' },
+  { org: 'IEEE MIST Student Branch', role: 'Webmaster' },
   { org: 'MIST Photographic Club', role: 'Web Development' },
 ]
 
 export const education = [
   { school: 'Military Institute of Science and Technology (MIST)', program: 'Undergraduate, Nuclear Engineering', years: '2024 – Present' },
   { school: 'Dhaka College', program: 'Higher Secondary Certificate (HSC)', years: '2023' },
-  { school: 'Government Laboratory High School', program: 'School, Class 1 to 10', years: '' },
 ]
 
 export const research = [

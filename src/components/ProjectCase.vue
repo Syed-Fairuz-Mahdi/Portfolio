@@ -5,9 +5,9 @@ const link = 'text-sm font-medium text-accent underline-offset-4 hover:underline
 </script>
 
 <template>
-  <article v-reveal class="grid items-center gap-10 border-t border-line py-14 lg:grid-cols-12 lg:gap-14">
+  <article v-reveal class="group grid items-center gap-10 border-t border-line py-14 lg:grid-cols-12 lg:gap-14">
     <figure :class="['lg:col-span-7', index % 2 ? 'lg:order-2' : '']">
-      <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-panel p-3 sm:p-6"><ProjectVisual :kind="project.visual" /></div>
+      <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-panel p-3 transition-colors duration-300 group-hover:border-accent/40 sm:p-6"><div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.025]"><ProjectVisual :kind="project.visual" /></div></div>
       <figcaption class="mt-3 font-mono text-[11px] uppercase tracking-wider text-mute">Illustration, not a screenshot</figcaption>
     </figure>
     <div :class="['lg:col-span-5', index % 2 ? 'lg:order-1' : '']">
@@ -15,7 +15,7 @@ const link = 'text-sm font-medium text-accent underline-offset-4 hover:underline
         <span class="font-display text-3xl text-accent/80">{{ String(index + 1).padStart(2, '0') }}</span>
         <span class="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-mute">{{ project.status }}</span>
       </div>
-      <h3 class="font-display text-3xl font-medium leading-tight">{{ project.title }}</h3>
+      <h3 class="font-display text-3xl font-medium leading-tight transition-colors duration-300 group-hover:text-accent">{{ project.title }}</h3>
       <p class="mt-1 font-mono text-xs uppercase tracking-wider text-accent">{{ project.subtitle }}</p>
       <p class="mt-4 leading-relaxed text-mute">{{ project.summary }}</p>
 
@@ -31,7 +31,7 @@ const link = 'text-sm font-medium text-accent underline-offset-4 hover:underline
       </template>
 
       <ul class="mt-6 flex flex-wrap gap-2" aria-label="Technologies used">
-        <li v-for="t in project.tech" :key="t" class="rounded-full bg-panel px-3 py-1 font-mono text-xs text-paper/80">{{ t }}</li>
+        <li v-for="t in project.tech" :key="t" class="rounded-full border border-transparent bg-panel px-3 py-1 font-mono text-xs text-paper/80 transition hover:border-accent/50 hover:text-paper">{{ t }}</li>
       </ul>
       <p class="mt-5 text-sm"><span class="font-semibold">My contribution: </span><span class="text-mute">{{ project.contribution }}</span></p>
       <div v-if="project.github || project.demo" class="mt-5 flex gap-5">

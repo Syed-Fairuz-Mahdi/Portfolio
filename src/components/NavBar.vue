@@ -4,7 +4,7 @@ import { profile } from '../data/portfolio'
 
 const links = [
   ['Home', 'home'], ['Projects', 'projects'], ['About', 'about'],
-  ['Toolbox', 'skills'], ['Journey', 'journey'], ['Contact', 'contact'],
+  ['Toolbox', 'skills'], ['Journey', 'journey'], ['Research', 'research'], ['Contact', 'contact'],
 ]
 const open = ref(false)
 const active = ref('home')
@@ -33,13 +33,13 @@ onUnmounted(() => { window.removeEventListener('scroll', onScroll); io && io.dis
   <header class="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5" aria-label="Primary">
       <a href="#home" class="flex items-center gap-3" :aria-label="`${profile.name}, home`">
-        <span class="grid h-9 w-9 place-items-center rounded-full border border-accent/50 font-display text-sm font-semibold text-accent">{{ profile.monogram }}</span>
+        <span class="grid h-9 w-9 place-items-center rounded-full border border-accent/50 font-display text-sm font-semibold text-accent transition hover:bg-accent/10">{{ profile.monogram }}</span>
         <span class="hidden font-display text-lg sm:block">{{ profile.name }}</span>
       </a>
       <ul class="hidden items-center gap-1 md:flex">
         <li v-for="[label, id] in links" :key="id">
           <a :href="`#${id}`" :aria-current="active === id ? 'true' : undefined"
-             :class="['rounded-full px-3.5 py-1.5 text-sm transition', active === id ? 'bg-accent/10 text-accent' : 'text-mute hover:text-paper']">{{ label }}</a>
+             :class="['rounded-full px-3 py-1.5 text-sm transition', active === id ? 'bg-accent/10 text-accent' : 'text-mute hover:text-paper']">{{ label }}</a>
         </li>
       </ul>
       <button class="rounded-md border border-line p-2 md:hidden" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Toggle menu" @click="open = !open">

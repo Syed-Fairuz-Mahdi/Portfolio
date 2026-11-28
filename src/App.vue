@@ -3,7 +3,7 @@ import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
 import SectionHeader from './components/SectionHeader.vue'
 import ProjectCase from './components/ProjectCase.vue'
-import { profile, about, goal, projects, tiers, skills, activities, education, research } from './data/portfolio'
+import { profile, about, projects, tiers, skills, activities, education, research } from './data/portfolio'
 
 const contacts = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
@@ -31,10 +31,9 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
         <div class="grid items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
           <div v-reveal class="space-y-5 text-lg leading-relaxed text-mute">
             <p v-for="p in about" :key="p">{{ p }}</p>
-            <blockquote class="border-l-2 border-accent pl-5 font-display text-2xl leading-snug text-paper">{{ goal }}</blockquote>
           </div>
-          <figure v-reveal class="mx-auto w-full max-w-sm">
-            <svg viewBox="0 0 320 240" role="img" aria-label="Two overlapping circles: nuclear engineering and software, meeting at computation" class="w-full">
+          <figure v-reveal class="group mx-auto w-full max-w-sm">
+            <svg viewBox="0 0 320 240" role="img" aria-label="Two overlapping circles: nuclear engineering and software, meeting at computation" class="w-full transition-transform duration-500 group-hover:scale-[1.03]">
               <circle cx="120" cy="120" r="84" fill="#4fd1c5" fill-opacity=".1" stroke="#4fd1c5" stroke-opacity=".6" />
               <circle cx="200" cy="120" r="84" fill="#f2b560" fill-opacity=".08" stroke="#f2b560" stroke-opacity=".55" />
               <g font-family="JetBrains Mono Variable, monospace" font-size="10" fill="#ece9e1" text-anchor="middle" letter-spacing="1">
@@ -52,11 +51,11 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
     <section id="skills" :class="sec">
       <SectionHeader num="03" title="Toolbox" lead="Grouped by how I actually use them, not by a score." />
       <div class="grid gap-6 md:grid-cols-3">
-        <div v-for="t in tiers" :key="t.key" v-reveal class="rounded-2xl border border-line bg-panel p-6">
+        <div v-for="t in tiers" :key="t.key" v-reveal class="lift rounded-2xl border border-line bg-panel p-6">
           <h3 class="font-display text-xl">{{ t.label }}</h3>
           <p class="mt-1 text-sm text-mute">{{ t.note }}</p>
           <ul class="mt-5 space-y-2.5">
-            <li v-for="s in inTier(t.key)" :key="s.name" class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-2 text-sm">
+            <li v-for="s in inTier(t.key)" :key="s.name" class="flex items-baseline justify-between gap-3 border-b border-line/70 pb-2 text-sm transition-colors hover:border-accent/50 hover:text-accent">
               <span>{{ s.name }}</span><span class="font-mono text-[10px] uppercase tracking-wider text-mute">{{ s.group }}</span>
             </li>
           </ul>
@@ -71,10 +70,10 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
           <div>
             <h3 class="mb-6 font-mono text-xs uppercase tracking-widest text-accent">Education</h3>
             <ol class="relative space-y-8 border-l border-line pl-7">
-              <li v-for="e in education" :key="e.school" v-reveal class="relative">
-                <span class="absolute -left-[33px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink"></span>
+              <li v-for="e in education" :key="e.school" v-reveal class="group relative">
+                <span class="absolute -left-[33px] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-ink transition-colors group-hover:bg-accent"></span>
                 <p v-if="e.years" class="font-mono text-xs text-accent">{{ e.years }}</p>
-                <p class="font-display text-xl leading-snug">{{ e.school }}</p>
+                <p class="font-display text-xl leading-snug transition-colors group-hover:text-accent">{{ e.school }}</p>
                 <p class="text-mute">{{ e.program }}</p>
               </li>
             </ol>
@@ -82,7 +81,7 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
           <div>
             <h3 class="mb-6 font-mono text-xs uppercase tracking-widest text-accent">Clubs and activities</h3>
             <ul class="space-y-4">
-              <li v-for="a in activities" :key="a.org" v-reveal class="rounded-2xl border border-line bg-panel p-5">
+              <li v-for="a in activities" :key="a.org" v-reveal class="lift rounded-2xl border border-line bg-panel p-5">
                 <p class="font-display text-xl">{{ a.org }}</p><p class="text-mute">{{ a.role }}</p>
               </li>
             </ul>
@@ -94,9 +93,9 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
     <section id="research" :class="sec">
       <SectionHeader num="05" title="Research interests" />
       <ul class="grid gap-x-10 md:grid-cols-2">
-        <li v-for="([name, line], i) in research" :key="name" v-reveal class="flex gap-5 border-t border-line py-6">
-          <span class="font-mono text-sm text-accent">{{ String(i + 1).padStart(2, '0') }}</span>
-          <div><p class="font-display text-xl">{{ name }}</p><p class="mt-1 text-mute">{{ line }}</p></div>
+        <li v-for="([name, line], i) in research" :key="name" v-reveal class="row group flex gap-5 border-t border-line px-2 py-6">
+          <span class="font-mono text-sm text-accent transition-transform group-hover:translate-x-1">{{ String(i + 1).padStart(2, '0') }}</span>
+          <div><p class="font-display text-xl transition-colors group-hover:text-accent">{{ name }}</p><p class="mt-1 text-mute">{{ line }}</p></div>
         </li>
       </ul>
     </section>
@@ -106,7 +105,7 @@ const inTier = (key) => skills.filter((s) => s.tier === key)
         <SectionHeader num="06" title="Let's talk" lead="I'm open to conversations about research, internships and collaboration." />
         <ul class="flex flex-wrap gap-4">
           <li v-for="c in contacts" :key="c.label">
-            <a :href="c.href" :target="c.label === 'Email' ? undefined : '_blank'" rel="noopener noreferrer" class="block rounded-2xl border border-line bg-panel px-6 py-4 transition hover:border-accent">
+            <a :href="c.href" :target="c.label === 'Email' ? undefined : '_blank'" rel="noopener noreferrer" class="lift block rounded-2xl border border-line bg-panel px-6 py-4">
               <span class="block font-mono text-xs uppercase tracking-widest text-accent">{{ c.label }}</span><span>{{ c.value }}</span>
             </a>
           </li>
