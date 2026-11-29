@@ -15,9 +15,9 @@ const check = (e) => { if (!e.target.naturalWidth) failed.value = true }
         <circle cx="50" cy="50" r="49" stroke-dasharray="1 2.4" />
       </g>
     </svg>
-    <div class="pulse-ring absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-accent/40 transition-colors duration-500 group-hover:border-accent/80" aria-hidden="true"></div>
+    <div class="pulse-ring absolute -inset-3 rounded-t-[999px] rounded-b-[2rem] border border-accent/40 transition-colors duration-500 group-hover:border-accent group-hover:shadow-[0_0_40px_-8px_rgba(79,209,197,0.5)]" aria-hidden="true"></div>
     <div class="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.5rem] border border-line bg-panel">
-      <img v-if="!failed" :src="profile.photo" :alt="`Portrait of ${profile.name}`" width="800" height="1000" class="h-full w-full object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-[1.03]" @error="failed = true" @load="check" />
+      <img v-if="!failed" :src="profile.photo" :alt="`Portrait of ${profile.name}`" width="800" height="1000" class="h-full w-full object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-[1.06]" @error="failed = true" @load="check" />
       <div v-else class="grain flex h-full w-full items-center justify-center bg-gradient-to-b from-panel to-ink">
         <span class="font-display text-7xl text-accent/90">{{ profile.monogram }}</span>
       </div>

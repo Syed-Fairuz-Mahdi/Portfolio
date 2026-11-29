@@ -1,7 +1,7 @@
 <script setup>
 import PhotoFrame from './PhotoFrame.vue'
 import { profile } from '../data/portfolio'
-const btn = 'inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-0.5'
+const btn = 'inline-flex items-center rounded-full px-6 py-3 text-sm font-semibold transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/25'
 const [first, ...rest] = profile.name.split(' ')
 </script>
 
@@ -17,7 +17,7 @@ const [first, ...rest] = profile.name.split(' ')
         <p class="mt-6 font-mono text-sm uppercase tracking-[0.14em] text-paper/90">{{ profile.title }}</p>
         <p class="mt-4 max-w-lg text-lg leading-relaxed text-mute">{{ profile.tagline }}</p>
         <ul class="mt-7 flex flex-wrap gap-2" aria-label="Core focus areas">
-          <li v-for="f in profile.focus" :key="f" class="rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-paper/90 transition hover:border-accent/60 hover:text-accent">{{ f }}</li>
+          <li v-for="f in profile.focus" :key="f" class="rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-paper/90 transition hover:-translate-y-0.5 hover:border-accent hover:bg-accent/10 hover:text-accent">{{ f }}</li>
         </ul>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href="#projects" :class="[btn, 'bg-accent text-ink hover:bg-teal-300']">Explore My Projects</a>
@@ -29,7 +29,7 @@ const [first, ...rest] = profile.name.split(' ')
     </div>
     <div class="relative border-y border-line bg-panel/60">
       <div class="mx-auto grid max-w-6xl gap-px px-5 py-6 md:grid-cols-3 md:gap-8">
-        <p v-for="(n, i) in profile.now" :key="n" class="flex gap-3 py-2 text-sm leading-relaxed text-mute transition-colors hover:text-paper">
+        <p v-for="(n, i) in profile.now" :key="n" class="flex gap-3 py-2 text-sm leading-relaxed text-mute transition hover:translate-x-1 hover:text-paper">
           <span class="font-mono text-accent">{{ i === 0 ? 'NOW' : '···' }}</span><span>{{ n }}</span>
         </p>
       </div>

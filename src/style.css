@@ -37,8 +37,8 @@ body { background: var(--color-ink); color: var(--color-paper); font-family: var
 /* Subtle hover feedback. Both classes keep the reveal transitions so they can sit on the same element. */
 .lift, .row { transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1), transform .3s ease, border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
 @media (hover: hover) {
-  .lift:hover { transform: translateY(-3px); border-color: rgb(79 209 197 / .45); box-shadow: 0 14px 32px -18px rgb(79 209 197 / .35); }
-  .row:hover { border-color: rgb(79 209 197 / .5); background-color: rgb(79 209 197 / .04); }
+  .lift:hover { transform: translateY(-6px); border-color: rgb(79 209 197 / .75); background-color: rgb(79 209 197 / .07); box-shadow: 0 22px 40px -18px rgb(79 209 197 / .45), 0 0 0 1px rgb(79 209 197 / .22); }
+  .row:hover { border-color: rgb(79 209 197 / .85); background-color: rgb(79 209 197 / .09); }
 }
 
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
