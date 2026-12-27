@@ -3,11 +3,17 @@ import '@fontsource-variable/fraunces'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './style.css'
-import App from './App.vue'
+import Site from './Site.vue'
+import './lib/theme'
+import { defineAsyncComponent } from 'vue'
 
 const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-createApp(App)
+const isAdmin = /^\/admin\/?$/.test(window.location.pathname)
+if (isAdmin) document.head.insertAdjacentHTML('beforeend', '<meta name="robots" content="noindex">')
+const Root = isAdmin ? defineAsyncComponent(() => import('./admin/Admin.vue')) : Site
+
+createApp(Root)
   // v-reveal: fade/slide an element in once it scrolls into view (shown immediately if unsupported)
   .directive('reveal', {
     mounted(el) {

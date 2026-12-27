@@ -1,11 +1,10 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { profile } from '../data/portfolio'
+import { content, partStyle } from '../lib/store'
+import { theme, toggleTheme } from '../lib/theme'
+const profile = content.profile
 
-const links = [
-  ['Home', 'home'], ['Projects', 'projects'], ['About', 'about'],
-  ['Toolbox', 'skills'], ['Journey', 'journey'], ['Research', 'research'], ['Contact', 'contact'],
-]
+const links = [['Home', 'home'], ...content.sections.filter((s) => !s.hidden).map((s) => [s.label, s.id])]
 const open = ref(false)
 const active = ref('home')
 const progress = ref(0)
@@ -30,7 +29,7 @@ onUnmounted(() => { window.removeEventListener('scroll', onScroll); io && io.dis
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur">
+  <header data-part :style="partStyle('nav')" class="sticky top-0 z-50 border-b border-line bg-ink/80 backdrop-blur">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5" aria-label="Primary">
       <a href="#home" class="flex items-center gap-3" :aria-label="`${profile.name}, home`">
         <span class="grid h-9 w-9 place-items-center rounded-full border border-accent/50 font-display text-sm font-semibold text-accent transition hover:bg-accent/10">{{ profile.monogram }}</span>
@@ -42,11 +41,14 @@ onUnmounted(() => { window.removeEventListener('scroll', onScroll); io && io.dis
              :class="['rounded-full px-3 py-1.5 text-sm transition', active === id ? 'bg-accent/10 text-accent' : 'text-mute hover:text-paper']">{{ label }}</a>
         </li>
       </ul>
+      <div class="flex items-center gap-2">
+      <button type="button" class="rounded-md border border-line px-2.5 py-1.5 text-sm" :aria-label="`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`" @click="toggleTheme">{{ theme === 'dark' ? '☀' : '☾' }}</button>
       <button class="rounded-md border border-line p-2 md:hidden" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Toggle menu" @click="open = !open">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path v-if="!open" d="M3 6h14M3 10h14M3 14h14" /><path v-else d="M5 5l10 10M15 5L5 15" />
         </svg>
       </button>
+      </div>
     </nav>
     <ul v-show="open" id="mobile-menu" class="border-t border-line bg-ink px-5 pb-3 md:hidden">
       <li v-for="[label, id] in links" :key="id"><a :href="`#${id}`" class="block py-2.5 text-mute hover:text-paper" @click="open = false">{{ label }}</a></li>

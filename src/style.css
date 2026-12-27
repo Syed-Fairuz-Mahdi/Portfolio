@@ -13,6 +13,24 @@
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
+/* light theme */
+:root[data-theme='light'] { --color-ink: #f6f8f9; --color-panel: #ffffff; --color-line: #d5dee5; --color-paper: #16202a; --color-mute: #506070; --color-amber: #935700; color-scheme: light; }
+:root { color-scheme: dark; }
+[fill='#4fd1c5'] { fill: var(--color-accent); } [stroke='#4fd1c5'] { stroke: var(--color-accent); }
+[fill='#f2b560'] { fill: var(--color-amber); } [stroke='#f2b560'] { stroke: var(--color-amber); }
+[fill='#ece9e1'] { fill: var(--color-paper); } [fill='#8d99a8'] { fill: var(--color-mute); }
+[stroke='#8d99a8'] { stroke: var(--color-mute); } [fill='#0a0f14'] { fill: var(--color-ink); }
+
+/* per-part font sizes, driven by the dashboard */
+[data-part] { font-family: var(--font-sans); font-size: calc(1rem * var(--bs)); --s: var(--bs); }
+[data-part] .font-display { --s: var(--hs); }
+[data-part], [data-part] * {
+  --text-xs: calc(.75rem * var(--s)); --text-sm: calc(.875rem * var(--s)); --text-base: calc(1rem * var(--s)); --text-lg: calc(1.125rem * var(--s));
+  --text-xl: calc(1.25rem * var(--s)); --text-2xl: calc(1.5rem * var(--s)); --text-3xl: calc(1.875rem * var(--s)); --text-4xl: calc(2.25rem * var(--s));
+  --text-6xl: calc(3.75rem * var(--s)); --text-7xl: calc(4.5rem * var(--s)); --text-8xl: calc(6rem * var(--s));
+}
+h1, h2, h3, p { overflow-wrap: break-word; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 ::selection { background: rgb(79 209 197 / .3); }
