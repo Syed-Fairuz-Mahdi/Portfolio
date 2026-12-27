@@ -12,7 +12,71 @@
       "hs": 100,
       "bs": 100
     },
-    "parts": {}
+    "parts": {
+      "nav": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "home": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "projects": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "about": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "skills": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "journey": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "research": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "contact": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      },
+      "footer": {
+        "heading": "",
+        "body": "",
+        "label": "",
+        "hs": 0,
+        "bs": 0
+      }
+    }
   },
   "site": {
     "title": "Syed Fairuz Mahdi | Nuclear Engineering Student · Web Developer",
@@ -26,7 +90,7 @@
     "title": "Nuclear Engineering Student · Web Developer",
     "tagline": "I'm a Nuclear Engineering student at MIST who builds web applications and explores computational tools for engineering problems.",
     "affiliation": "MIST · Nuclear Engineering · since 2024",
-    "photo": "/photo.jpg",
+    "photo": "/uploads/1798398977127-8116.jpg",
     "photoX": 50,
     "photoY": 28,
     "focus": [
